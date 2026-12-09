@@ -1,0 +1,619 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background-color: #f3f5ef;
+    color: #34483b;
+}
+
+header {
+    text-align: center;
+    padding: 24px;
+}
+
+header h1 {
+    letter-spacing: 5px;
+}
+
+main {
+    max-width: 480px;
+    margin: auto;
+    padding: 16px;
+}
+
+.status {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.status h2 {
+    font-size: 36px;
+    margin: 10px;
+}
+
+.road {
+    height: 300px;
+    background-color: #c3d9aa;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tasks {
+    background-color: white;
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background-color: #527b60;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #40654c;
+}
+
+form {
+    margin-top: 20px;
+}
+
+form label {
+    display: block;
+    margin-top: 16px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd5c9;
+    border-radius: 10px;
+    background-color: #f8faf7;
+    font-size: 16px;
+    color: #34483b;
+}
+
+form button {
+    margin-top: 16px;
+}
+
+#cancelButton {
+    background-color: #e5e9e2;
+    color: #34483b;
+}
+
+.task-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #e3e8df;
+}
+
+.task-item h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+
+.task-item p {
+    margin: 0;
+    font-size: 13px;
+    color: #849187;
+}
+
+#addTaskButton {
+    margin-top: 16px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.task-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.task-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.complete-button,
+.edit-button,
+.delete-button {
+    width: auto;
+    min-width: 40px;
+    min-height: 44px;
+    padding: 8px;
+    font-size: 18px;
+    border-radius: 10px;
+}
+
+.complete-button {
+    background-color: #e5ede1;
+    color: #527b60;
+}
+
+.edit-button {
+    background-color: #edf0e9;
+    color: #527b60;
+}
+
+.delete-button {
+    background-color: #f5e5e5;
+    color: #b75e5e;
+}
+
+.task-item.completed h3 {
+    text-decoration: line-through;
+    color: #98a398;
+}
+
+.task-item.completed .complete-button {
+    background-color: #527b60;
+    color: white;
+}
+
+.complete-button:disabled {
+    cursor: default;
+}
+#weather {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#overdueCount {
+    font-size: 13px;
+    color: #849187;
+}
+
+.task-item.overdue {
+    background-color: #fff1f0;
+    border-radius: 10px;
+    padding: 12px 8px;
+}
+
+.task-item.overdue .task-info p {
+    color: #c65d5d;
+    font-weight: bold;
+}
+
+.road {
+    transition: background-color 1s;
+}
+
+.road.sunny {
+    background-color: #c3d9aa;
+}
+
+.road.cloudy {
+    background-color: #a7b3a1;
+}
+
+.road.rainy {
+    background-color: #829b99;
+}
+
+form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd5c9;
+    border-radius: 10px;
+    background-color: #f8faf7;
+    color: #34483b;
+    font-size: 16px;
+}
+
+.weekdays {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+}
+
+.weekdays label {
+    flex: 1;
+    text-align: center;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.weekdays input {
+    display: block;
+    width: 20px;
+    height: 20px;
+    margin: 5px auto;
+    accent-color: #527b60;
+}
+
+.repeat-label {
+    color: #527b60 !important;
+    font-size: 12px !important;
+    margin-top: 4px !important;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.road {
+    height: auto;
+    display: block;
+    padding: 10px;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+#roadCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    transition: filter 1s;
+}
+
+.road-navigation {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.road-navigation button {
+    flex: 1;
+    min-height: 44px;
+    padding: 10px;
+    font-size: 13px;
+}
+
+.road-navigation button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+#roadMessage {
+    text-align: center;
+    font-size: 13px;
+    margin: 12px 0 4px;
+}
+
+/* 曇りの景色 */
+.road.cloudy #roadCanvas {
+    filter: saturate(0.65) brightness(0.88);
+}
+
+/* 雨の景色 */
+.road.rainy #roadCanvas {
+    filter: saturate(0.5) brightness(0.72);
+}
+
+/* 景色全体 */
+.landscape-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+/* 天気の演出を重ねる */
+.sunlight,
+.cloud-layer,
+.rain-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.5s;
+}
+
+/* ========================
+   晴れ
+======================== */
+
+.sunlight {
+    background: radial-gradient(
+        ellipse at top right,
+        rgba(255, 245, 180, 0.6),
+        transparent 65%
+    );
+}
+
+.road.sunny .sunlight {
+    opacity: 1;
+    animation: sunlightMove 8s ease-in-out infinite;
+}
+
+@keyframes sunlightMove {
+    0%, 100% {
+        opacity: 0.4;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+/* ========================
+   曇り
+======================== */
+
+.cloud-layer {
+    background-image:
+        radial-gradient(
+            ellipse at 25% 20%,
+            rgba(255, 255, 255, 0.8),
+            transparent 65%
+        ),
+        radial-gradient(
+            ellipse at 75% 70%,
+            rgba(230, 235, 235, 0.7),
+            transparent 65%
+        );
+
+    background-size: 280px 190px;
+    animation: cloudMove 35s linear infinite;
+}
+
+.road.cloudy .cloud-layer {
+    opacity: 0.7;
+}
+
+.road.rainy .cloud-layer {
+    opacity: 0.4;
+    filter: brightness(0.6);
+}
+
+@keyframes cloudMove {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 280px 0;
+    }
+}
+
+/* ========================
+   雨
+======================== */
+
+.rain-layer {
+    background-image:
+        linear-gradient(
+            110deg,
+            transparent 46%,
+            rgba(210, 235, 255, 0.8) 49%,
+            transparent 52%
+        ),
+        linear-gradient(
+            110deg,
+            transparent 46%,
+            rgba(220, 240, 255, 0.5) 49%,
+            transparent 52%
+        );
+
+    background-size: 35px 70px, 53px 105px;
+
+    animation: rainFall 0.7s linear infinite;
+}
+
+.road.rainy .rain-layer {
+    opacity: 0.8;
+}
+
+@keyframes rainFall {
+    from {
+        background-position: 0 0, 0 0;
+    }
+    to {
+        background-position: -35px 70px, -53px 105px;
+    }
+}
+
+/* 晴れのときは雨を停止 */
+.road:not(.rainy) .rain-layer {
+    animation-play-state: paused;
+}
+
+.road.sunny .cloud-layer {
+    animation-play-state: paused;
+}
+
+/* 動きを減らす端末設定に対応 */
+@media (prefers-reduced-motion: reduce) {
+    .sunlight,
+    .cloud-layer,
+    .rain-layer {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ========================
+   スマホ向け画面構成
+======================== */
+
+body {
+    padding-bottom: calc(
+        100px + env(safe-area-inset-bottom, 0px)
+    );
+}
+
+header {
+    padding: 18px 16px;
+}
+
+header h1 {
+    margin: 5px 0;
+    font-size: 26px;
+}
+
+header p {
+    font-size: 12px;
+    color: #849187;
+}
+
+.app-page {
+    animation: pageAppear 0.25s ease;
+}
+
+@keyframes pageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================
+   下部ナビゲーション
+======================== */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+
+    display: flex;
+    justify-content: space-around;
+
+    max-width: 480px;
+    margin: auto;
+
+    background-color: rgba(255, 255, 255, 0.96);
+    border-top: 1px solid #e1e7de;
+
+    padding: 8px 12px;
+    padding-bottom: calc(
+        8px + env(safe-area-inset-bottom, 0px)
+    );
+
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.nav-button {
+    flex: 1;
+    width: auto;
+    min-height: 58px;
+    padding: 8px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    background: transparent;
+    color: #89958b;
+
+    font-size: 11px;
+}
+
+.nav-button:hover {
+    background-color: #f0f4ee;
+}
+
+.nav-button.active {
+    background-color: #e5ede1;
+    color: #527b60;
+    font-weight: bold;
+}
+
+.nav-icon {
+    font-size: 25px;
+    line-height: 28px;
+}
+
+/* ========================
+   ホーム・達成記録カード
+======================== */
+
+.summary-card {
+    background-color: white;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 16px 0;
+}
+
+.summary-card h2 {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+.summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.progress-track {
+    height: 8px;
+    background-color: #e5ebe2;
+    border-radius: 10px;
+    overflow: hidden;
+
+    margin-bottom: 20px;
+}
+
+#todayProgress {
+    height: 100%;
+    width: 0%;
+    background-color: #719877;
+    border-radius: 10px;
+    transition: width 0.5s;
+}
+
+#historyCount {
+    font-size: 36px;
+    color: #527b60;
+}
+
+.history-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #e3e8df;
+}
+
+.history-item h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+}
+
+.history-item p {
+    margin: 0;
+    font-size: 12px;
+    color: #849187;
+}
+
+#tasksPage .tasks {
+    margin-top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-page {
+        animation: none;
+    }
+
+    #todayProgress {
+        transition: none;
+    }
+}

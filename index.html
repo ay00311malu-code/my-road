@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>MY ROAD</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>MY ROAD</h1>
+        <p>一歩進むたび、未来の景色が変わる。</p>
+    </header>
+
+    <main>
+
+        <!-- ホーム画面 -->
+        <div id="homePage" class="app-page">
+
+            <section class="status">
+                <p>これまでの道のり</p>
+                <h2 id="roadCount">0 歩</h2>
+                <p id="weather">☀️ 晴れ</p>
+                <p id="overdueCount">期限超過：0件</p>
+            </section>
+
+            <div id="homeRoad">
+
+                <section class="road">
+
+                    <div class="landscape-container">
+
+                        <canvas id="roadCanvas"
+                                width="720"
+                                height="760">
+                        </canvas>
+
+                        <div class="sunlight"
+                             aria-hidden="true"></div>
+
+                        <div class="cloud-layer"
+                             aria-hidden="true"></div>
+
+                        <div class="rain-layer"
+                             aria-hidden="true"></div>
+
+                    </div>
+
+                    <div class="road-navigation">
+                        <button id="pastRoad">
+                            ← 過去の道
+                        </button>
+
+                        <button id="latestRoad">
+                            先へ →
+                        </button>
+                    </div>
+
+                    <p id="roadMessage">
+                        ここからあなたの道が始まる
+                    </p>
+
+                </section>
+
+            </div>
+
+            <section class="summary-card">
+
+                <h2>今日のタスク</h2>
+
+                <div class="summary-row">
+                    <span>達成済み</span>
+                    <strong id="todayCount">0 / 0 件</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div id="todayProgress"></div>
+                </div>
+
+                <button data-go="tasks">
+                    タスクを確認する
+                </button>
+
+            </section>
+
+        </div>
+
+
+        <!-- タスク管理画面 -->
+        <div id="tasksPage" class="app-page" hidden>
+
+            <section class="tasks">
+
+                <h2>タスク一覧</h2>
+
+                <div id="taskList">
+                    <p>まだタスクがありません</p>
+                </div>
+
+                <button id="addTaskButton">
+                    ＋ タスクを追加
+                </button>
+
+                <form id="taskForm" hidden>
+
+                    <label for="taskName">タスク名</label>
+
+                    <input type="text"
+                           id="taskName"
+                           placeholder="例：大学の課題"
+                           required>
+
+                    <label for="taskDate">期限（日付）</label>
+
+                    <input type="date"
+                           id="taskDate"
+                           required>
+
+                    <label for="taskTime">期限（時刻）</label>
+
+                    <input type="time"
+                           id="taskTime"
+                           required>
+
+                    <div id="repeatSettings">
+
+                        <label for="repeatType">
+                            繰り返し設定
+                        </label>
+
+                        <select id="repeatType">
+                            <option value="none">繰り返しなし</option>
+                            <option value="daily">毎日</option>
+                            <option value="weekly">毎週</option>
+                            <option value="monthly">毎月</option>
+                            <option value="weekdays">指定した曜日</option>
+                            <option value="custom">自分で間隔を設定</option>
+                        </select>
+
+                        <div id="weekdaySettings" hidden>
+
+                            <label>曜日を選択</label>
+
+                            <div class="weekdays">
+                                <label><input type="checkbox" value="1">月</label>
+                                <label><input type="checkbox" value="2">火</label>
+                                <label><input type="checkbox" value="3">水</label>
+                                <label><input type="checkbox" value="4">木</label>
+                                <label><input type="checkbox" value="5">金</label>
+                                <label><input type="checkbox" value="6">土</label>
+                                <label><input type="checkbox" value="0">日</label>
+                            </div>
+
+                        </div>
+
+                        <div id="intervalSettings" hidden>
+
+                            <label for="repeatInterval">
+                                何日ごとに繰り返すか
+                            </label>
+
+                            <input type="number"
+                                   id="repeatInterval"
+                                   min="1"
+                                   max="3650"
+                                   value="3">
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit">
+                        登録する
+                    </button>
+
+                    <button type="button" id="cancelButton">
+                        キャンセル
+                    </button>
+
+                </form>
+
+            </section>
+
+        </div>
+
+
+        <!-- 道のり画面 -->
+        <div id="historyPage" class="app-page" hidden>
+
+            <section class="summary-card">
+
+                <h2>これまでの道のり</h2>
+
+                <p>累計達成数</p>
+
+                <h2 id="historyCount">0 歩</h2>
+
+            </section>
+
+            <div id="historyRoad"></div>
+
+            <section class="summary-card">
+
+                <h2>達成履歴</h2>
+
+                <div id="historyList">
+                    まだ達成したタスクがありません
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- 下部のナビゲーション -->
+    <nav class="bottom-nav" aria-label="画面切り替え">
+
+        <button class="nav-button active" data-go="home">
+            <span class="nav-icon">⌂</span>
+            <span>ホーム</span>
+        </button>
+
+        <button class="nav-button" data-go="tasks">
+            <span class="nav-icon">☷</span>
+            <span>タスク</span>
+        </button>
+
+        <button class="nav-button" data-go="history">
+            <span class="nav-icon">♧</span>
+            <span>道のり</span>
+        </button>
+
+    </nav>
+
+
+    <script src="script.js"></script>
+    <script src="road.js"></script>
+    <script src="navigation.js"></script>
+
+</body>
+</html>
